@@ -11,6 +11,7 @@ export default function MathPanel({ mathContext, isOpen, onClose }: Props) {
   if (!isOpen) return null
   return (
     <div
+      role="presentation"
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
       style={{ backgroundColor: 'rgba(0,0,0,0.6)' }}
       onClick={onClose}
@@ -24,6 +25,7 @@ export default function MathPanel({ mathContext, isOpen, onClose }: Props) {
           <h3 className="text-white font-bold text-lg">The Mathematics</h3>
           <button
             onClick={onClose}
+            aria-label="Close"
             className="text-slate-400 hover:text-white text-xl leading-none"
           >
             ×

@@ -52,6 +52,15 @@ export default function Graph({ nodes, edges, colorMap, conflicts, selectedNode,
           <g
             key={node.id}
             onClick={() => onNodeClick(node.id)}
+            onKeyDown={e => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault()
+                onNodeClick(node.id)
+              }
+            }}
+            role="button"
+            tabIndex={0}
+            aria-label={`Node ${node.id}${isConflicting ? ', conflict' : ''}`}
             className="cursor-pointer"
           >
             {/* glow ring for selected */}

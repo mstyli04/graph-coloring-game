@@ -71,4 +71,27 @@ describe('useGameState', () => {
     expect(result.current.colorMap).toEqual({})
     expect(result.current.winState).toBe('playing')
   })
+
+  it('increments moveCount on each assignColor', () => {
+    const { result } = renderHook(() => useGameState(mockLevel))
+    act(() => { result.current.assignColor('A', '#ff0000') })
+    expect(result.current.moveCount).toBe(1)
+    act(() => { result.current.assignColor('B', '#00ff00') })
+    expect(result.current.moveCount).toBe(2)
+  })
+
+  it('decrements moveCount on undo (min 0)', () => {
+    const { result } = renderHook(() => useGameState(mockLevel))
+    act(() => { result.current.assignColor('A', '#ff0000') })
+    act(() => { result.current.undo() })
+    expect(result.current.moveCount).toBe(0)
+  })
+
+  it('resets moveCount to 0', () => {
+    const { result } = renderHook(() => useGameState(mockLevel))
+    act(() => { result.current.assignColor('A', '#ff0000') })
+    act(() => { result.current.assignColor('B', '#00ff00') })
+    act(() => { result.current.reset() })
+    expect(result.current.moveCount).toBe(0)
+  })
 })

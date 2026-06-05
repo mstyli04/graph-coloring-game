@@ -7,6 +7,7 @@ import ColorPalette from '@/components/ColorPalette'
 import MathPanel from '@/components/MathPanel'
 import { useGameState } from '@/hooks/useGameState'
 import { levels, COLORS } from '@/data/levels'
+import type { Level } from '@/types'
 
 function saveProgress(levelId: number, winState: 'solved' | 'chromatic') {
   try {
@@ -20,11 +21,10 @@ function saveProgress(levelId: number, winState: 'solved' | 'chromatic') {
   } catch { /* ignore */ }
 }
 
-export default function PlayPage({ params }: { params: Promise<{ level: string }> }) {
-  const { level: levelParam } = use(params)
+function GameView({ level }: { level: Level }) {
   const router = useRouter()
-  const levelId = parseInt(levelParam, 10)
-  const level = levels.find(l => l.id === levelId)
+  const levelId = level.id
+  const nextLevel = levels.find(l => l.id === levelId + 1)
 
   const isTier2Intro = levelId === 6
   const [showCallout, setShowCallout] = useState(isTier2Intro)
@@ -32,7 +32,7 @@ export default function PlayPage({ params }: { params: Promise<{ level: string }
   const [selectedColor, setSelectedColor] = useState<string | null>(null)
   const [mathOpen, setMathOpen] = useState(false)
 
-  const { colorMap, conflicts, winState, colorsUsed, moveCount, assignColor, undo, reset } = useGameState(level!)
+  const { colorMap, conflicts, winState, colorsUsed, moveCount, assignColor, undo, reset } = useGameState(level)
 
   useEffect(() => {
     if (winState === 'solved' || winState === 'chromatic') {
@@ -60,12 +60,7 @@ export default function PlayPage({ params }: { params: Promise<{ level: string }
     }
   }, [selectedNode, assignColor])
 
-  if (!level) {
-    return <div className="text-center py-20 text-slate-400">Level not found</div>
-  }
-
   const palette = COLORS.slice(0, level.colorCount)
-  const nextLevel = levels.find(l => l.id === levelId + 1)
 
   return (
     <main className="max-w-3xl mx-auto px-4 py-8 min-h-screen flex flex-col">
@@ -112,6 +107,14 @@ export default function PlayPage({ params }: { params: Promise<{ level: string }
           <div className="text-blue-300 text-sm">
             You used {colorsUsed} colors, but this graph only needs {level.chromaticNumber}. Can you do better?
           </div>
+          {nextLevel && (
+            <button
+              onClick={() => router.push(`/play/${nextLevel.id}`)}
+              className="mt-2 text-xs text-blue-300 underline hover:text-blue-200 block mx-auto"
+            >
+              Next level →
+            </button>
+          )}
         </div>
       )}
 
@@ -179,4 +182,16 @@ export default function PlayPage({ params }: { params: Promise<{ level: string }
       />
     </main>
   )
+}
+
+export default function PlayPage({ params }: { params: Promise<{ level: string }> }) {
+  const { level: levelParam } = use(params)
+  const levelId = parseInt(levelParam, 10)
+  const level = levels.find(l => l.id === levelId)
+
+  if (!level) {
+    return <div className="text-center py-20 text-slate-400">Level not found</div>
+  }
+
+  return <GameView level={level} />
 }

@@ -286,9 +286,9 @@ export const levels: Level[] = [
   // ──────────────── TIER 3 ────────────────
   {
     id: 12,
-    title: 'The Icosahedron',
-    description: '12 nodes, 30 edges — a soccer ball skeleton. 4 colors needed.',
-    mathContext: 'The icosahedron graph (dual to the dodecahedron) has χ = 4. Every vertex is surrounded by triangles, making 3 colors insufficient. It is the largest of the Platonic solid graphs requiring 4 colors.',
+    title: 'The Lattice',
+    description: '12 nodes, 30 edges — a dense lattice structure. All 4 colors required.',
+    mathContext: 'This dense 12-node graph has χ = 4 due to the presence of K₄ subgraphs — regions where 4 mutually adjacent nodes each need a distinct color. Identifying these forcing structures is key to solving complex coloring problems.',
     nodes: [
       { id: 'T',  x: 280, y: 30  },
       { id: 'A1', x: 150, y: 120 },
@@ -326,8 +326,8 @@ export const levels: Level[] = [
   {
     id: 13,
     title: 'The Web',
-    description: 'Concentric rings with cross-connections — find 3 colors.',
-    mathContext: 'This graph has χ = 3. It contains no K₄ subgraph, proving a graph can have a high chromatic number without containing a complete graph as a subgraph — a key insight in Ramsey theory.',
+    description: 'Concentric rings with cross-connections — how many colors are really needed?',
+    mathContext: 'This graph has χ = 4, though it looks like it might need only 3. It contains enough interconnected odd cycles that 4 colors are unavoidable — a key insight in graph theory is that high chromatic number does not require a complete subgraph.',
     nodes: [
       { id: 'C',  x: 280, y: 190 },
       { id: 'R1', x: 280, y: 80  },
@@ -357,8 +357,8 @@ export const levels: Level[] = [
       { from: 'S7', to: 'S1' },
       { from: 'R1', to: 'S7' }, { from: 'R2', to: 'S1' },
     ],
-    chromaticNumber: 3,
-    colorCount: 4,
+    chromaticNumber: 4,
+    colorCount: 5,
   },
   {
     id: 14,
@@ -404,8 +404,8 @@ export const levels: Level[] = [
   {
     id: 15,
     title: 'The Grand Map',
-    description: '20 regions, 4 colors. The final challenge.',
-    mathContext: 'The 4-color theorem (Appel & Haken, 1976) states every planar graph has χ ≤ 4. The proof was controversial — the first major theorem proved with computer assistance, checking 1,936 reducible configurations. This map requires all 4 colors.',
+    description: '20 regions. Prove the 4-color theorem in action by finding the minimum.',
+    mathContext: 'The 4-color theorem (Appel & Haken, 1976) states every planar graph has χ ≤ 4. This graph shows that planar maps often need fewer — its chromatic number is 3, even with 20 nodes. Can you find the optimal coloring?',
     nodes: [
       { id: 'P01', x: 160, y: 40  }, { id: 'P02', x: 280, y: 40  },
       { id: 'P03', x: 400, y: 40  }, { id: 'P04', x: 510, y: 100 },
@@ -439,7 +439,7 @@ export const levels: Level[] = [
       { from: 'P18', to: 'P20' },
       { from: 'P19', to: 'P20' },
     ],
-    chromaticNumber: 4,
-    colorCount: 5,
+    chromaticNumber: 3,
+    colorCount: 4,
   },
 ]

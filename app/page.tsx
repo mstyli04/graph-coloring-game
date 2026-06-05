@@ -70,6 +70,19 @@ export default function HomePage() {
           </div>
         </section>
       ))}
+      {Object.keys(progress.completed).length === 15 && (
+        <section className="mt-10 rounded-2xl p-6 text-center" style={{ backgroundColor: '#16a34a22', border: '1px solid #16a34a' }}>
+          <div className="text-green-400 font-bold text-xl mb-2">All 15 levels complete!</div>
+          <p className="text-green-300 text-sm leading-relaxed max-w-md mx-auto">
+            The 4-color theorem guarantees every planar graph needs at most 4 colors — proved by
+            Appel &amp; Haken in 1976 using computer-assisted verification of 1,936 configurations.
+            You&apos;ve now seen the theorem in action across 15 hand-crafted graphs.
+          </p>
+          <Link href="/mathematics" className="inline-block mt-3 text-green-300 text-xs underline hover:text-green-200">
+            Explore the mathematics →
+          </Link>
+        </section>
+      )}
     </main>
   )
 }

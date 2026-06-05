@@ -26,6 +26,8 @@ export default function PlayPage({ params }: { params: Promise<{ level: string }
   const levelId = parseInt(levelParam, 10)
   const level = levels.find(l => l.id === levelId)
 
+  const isTier2Intro = levelId === 6
+  const [showCallout, setShowCallout] = useState(isTier2Intro)
   const [selectedNode, setSelectedNode] = useState<string | null>(null)
   const [selectedColor, setSelectedColor] = useState<string | null>(null)
   const [mathOpen, setMathOpen] = useState(false)
@@ -109,6 +111,24 @@ export default function PlayPage({ params }: { params: Promise<{ level: string }
           <div className="text-blue-400 font-bold">Solved!</div>
           <div className="text-blue-300 text-sm">
             You used {colorsUsed} colors, but this graph only needs {level.chromaticNumber}. Can you do better?
+          </div>
+        </div>
+      )}
+
+      {showCallout && (
+        <div
+          className="mb-4 rounded-xl p-4"
+          style={{ backgroundColor: '#7c3aed22', border: '1px solid #7c3aed' }}
+        >
+          <div className="flex justify-between items-start">
+            <div>
+              <div className="text-purple-300 font-bold text-sm mb-1">The 4-Color Theorem</div>
+              <div className="text-purple-200 text-xs leading-relaxed">
+                Every planar map can be colored with at most 4 colors. From here on, some puzzles
+                require all 4 — but never more.
+              </div>
+            </div>
+            <button onClick={() => setShowCallout(false)} className="text-purple-400 hover:text-white ml-3 text-lg leading-none">×</button>
           </div>
         </div>
       )}
